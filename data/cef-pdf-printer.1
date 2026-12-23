@@ -1,0 +1,125 @@
+.TH CEF-PDF-PRINTER 1 "December 2026" "cef-pdf-printer 0.1.0" "User Manual"
+.SH NAME
+cef-pdf-printer \- standalone console utility that prints HTML documents and web pages to A4 PDF using the Chromium Embedded Framework (CEF)
+.SH SYNOPSIS
+.B cef-pdf-printer
+.I URL_or_path.html
+.RI [ output.pdf ]
+.RI [ OPTIONS ]
+.SH DESCRIPTION
+.B cef-pdf-printer
+renders local HTML files or web pages with the Chromium Embedded Framework
+(CEF) engine and saves the result to a fixed-format
+.B A4 (210 × 297 mm)
+PDF file.
+If
+.I output.pdf
+is not specified, a file with the same base name and a
+.B .pdf
+extension is created next to the input document; remote inputs (URLs) are
+written to
+.B output.pdf
+in the current directory.
+.PP
+The default margins are
+.B 25.4 mm (1 inch)
+on all four sides. Margin values on the command line are given in
+millimeters and converted to inches internally, as required by the CEF
+print API.
+.PP
+The header is hidden on the first page; from the second page on it is
+centered in the form
+.I "author, TITLE (published)"
+using the metadata of the HTML document. The footer shows
+.I "PAGE n OF m"
+centered inside the bottom margin on every page.
+.SH OPTIONS
+.TP
+.B \-\-portrait
+Portrait A4 orientation (default).
+.TP
+.B \-\-landscape
+Landscape A4 orientation.
+.TP
+.BI \-\-margin " mm"
+Set equal margins on all four sides.
+.TP
+.BI \-\-margin\-top " mm"
+Set the top margin (default: 25.4).
+.TP
+.BI \-\-margin\-bottom " mm"
+Set the bottom margin (default: 25.4).
+.TP
+.BI \-\-margin\-left " mm"
+Set the left margin (default: 25.4).
+.TP
+.BI \-\-margin\-right " mm"
+Set the right margin (default: 25.4).
+.TP
+.B \-\-no\-margins
+Disable all margins (0 mm on every side).
+.TP
+.B \-\-show\-first\-header
+Also show the header on the first page.
+.TP
+.B \-\-no\-header\-footer
+Disable both the header and the footer completely.
+.TP
+.BI \-\-header " HTML"
+Override the header with a custom HTML template. The variables
+.IR {{author}} ,
+.IR {{title}}
+and
+.I {{published}}
+are substituted with the document metadata. Custom templates are rendered
+by CEF on every printed page; the first-page hiding applies to the default
+header only.
+.TP
+.BI \-\-footer " HTML"
+Override the footer with a custom HTML template.
+.TP
+.BR \-h ", " \-\-help
+Show the usage text and exit.
+.SH EXIT STATUS
+.TP
+.B 0
+The PDF was written successfully (or help was requested).
+.TP
+.B 1
+Invalid command line, missing input file, page load error, PDF write
+failure or an initialization error.
+.SH EXAMPLES
+.TP
+Standard HTML to PDF conversion (A4, 25.4 mm margins):
+.B cef-pdf-printer article.html article.pdf
+.TP
+Print in landscape A4 orientation:
+.B cef-pdf-printer report.html report.pdf \-\-landscape
+.TP
+Set equal custom margins of 15 mm:
+.B cef-pdf-printer document.html document.pdf \-\-margin 15
+.TP
+Set individual margins (20 mm top and bottom, 30 mm left, 15 mm right):
+.B cef-pdf-printer document.html document.pdf \-\-margin\-top 20 \-\-margin\-bottom 20 \-\-margin\-left 30 \-\-margin\-right 15
+.TP
+Custom margins and the header shown on the first page as well:
+.B cef-pdf-printer document.html document.pdf \-\-margin 10 \-\-show\-first\-header
+.TP
+Print without margins and without headers/footers:
+.B cef-pdf-printer poster.html poster.pdf \-\-no\-margins \-\-no\-header\-footer
+.TP
+Custom header and footer templates:
+.B cef-pdf-printer report.html report.pdf \-\-header '<div>{{author}} — {{title}}</div>' \-\-footer '<div>page</div>'
+.SH FILES
+.TP
+.I /opt/cef-pdf-printer/
+Executable, \fBlibcef.so\fR, CEF resources and the \fBlocales/\fR directory.
+.TP
+.I /usr/local/bin/cef-pdf-printer
+Symlink to the executable.
+.SH SEE ALSO
+.BR pdfinfo (1),
+.BR pdftotext (1)
+.SH AUTHORS
+Built on top of the Chromium Embedded Framework (CEF).
+Licensed under the MIT license.

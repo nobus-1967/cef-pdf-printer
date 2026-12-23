@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quarterly Report</title>
+    <meta name="author" content="John Doe">
+    <meta name="published" content="2026-12-22">
+    <style>
+        body { font-family: serif; font-size: 12pt; line-height: 1.5; margin: 0; }
+        h1 { font-size: 18pt; }
+        p { margin: 0 0 12pt 0; text-align: justify; }
+        .page-break { page-break-after: always; }
+    </style>
+</head>
+<body>
+    <h1>Introduction</h1>
+    <p>This fixture document exercises the cef-pdf-printer test suite. The text
+    fills the printable width so that the configured margins can be measured
+    from the rendered page. Every sentence is written long enough to wrap onto
+    several lines and to reach the right boundary of the content area.</p>
+    <p>The second paragraph adds more body text for the layout assertions. It
+    must not contain the author name or the publication date, because those
+    values are only allowed to appear in the running header on later pages.</p>
+    <div class="page-break"></div>
+    <h1>Details</h1>
+    <p>The second page carries the running header with the metadata collected
+    from the document head. The header must show the author, the uppercased
+    title and the publication date, while the first page hides it completely.</p>
+    <p>The footer of every printed page shows the current page number centered
+    inside the bottom margin. This paragraph keeps the page populated so the
+    extraction helpers have enough words to measure.</p>
+</body>
+</html>
